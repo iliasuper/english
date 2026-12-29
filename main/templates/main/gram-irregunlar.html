@@ -1,0 +1,28 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+    <div class='features'>
+        <h1>Таблиц не правильных глаголов | List of irregunlar vebs</h1>
+        <table class='words-table'>
+            <thead>
+                <tr>
+                    <th>1 форма| infinitive</th>
+                    <th>2 форма| past simple</th>
+                    <th>3 форма| past participle</th>
+                    <th>Перевод</th> 
+                </tr> 
+            </thead>
+            <tbody>
+                {% for item in irregunlar %}
+                <tr>
+                    <td>{{ item.infinitive|default:"-"}}</td>
+                    <td>{{ item.past_simple|default:"-"}}</td>
+                    <td>{{ item.past_participle|default:"-"}}</td>
+                    <td>{{ item.rus|default:"-"}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'irregunlars' %}">Проверь себя</a>
+    </div>
+{% endblock content %}

@@ -1,0 +1,30 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+    <div class='features'>
+        <h1>Irregunlar</h1>
+        <h3>проверь себя</h3>
+        {% if resoult %}
+            <div class='trainer-card'>
+                {{resoult.message}}
+            </div>
+        {% endif %}
+        {% if irregunlar_id %}
+            <div class='trainer-card'>
+                <p class='task-label'>напиши три формы глагола</p>
+                <h2 class='target-word'>{{ irregunlar_id.rus }}</h2>
+                <form method="post" class='trainer-form_clon'>
+                    {% csrf_token %}
+                    <input type="text" name="answer1" placeholder='1 форма' autocomplete='off' autofocus><br>
+                    <input type="text" name="answer2" placeholder='2 форма' autocomplete='off'><br>
+                    <input type="text" name="answer3" placeholder='3 форма' autocomplete='off'><br>
+                    <button type='submit' class='btn-check'>Проверить</button>
+                </form>
+            </div>
+        {% else %}
+            <p>в базе пока нет таких фраз</p>
+        {% endif %}
+        <a href="{% url 'gram-irregunlar' %}">назад</a><br>
+        <a href="{% url 'gram' %}">вернуться в грамматику</a>
+    </div>
+{% endblock content %}

@@ -1,0 +1,25 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+    <div class='features'>
+        <div class='features'>
+        <h1>Grammar_English на сайте</h1>
+        <p>Тут публикуются гарамматика</p>
+        <div class='blokk'>
+            <h3>Таблиц не правильных глаголов | List of irregunlar vebs</h3>
+            <p>List of irregunlar vebs</p>
+            <a href="{% url 'gram-irregunlar' %}" class="btn btn-warning">перейти на статью</a> 
+        </div>
+        {% if gram %}
+            {% for i in gram %}
+                <div class='blokk'>
+                    <h3>{{i.title}}</h3> 
+                    <p>{{i.anons}}</p> 
+                    <a href="{% url 'gram-detail' i.id %}" class="btn btn-warning">перейти на статью</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>у вас нет записей</p>
+        {% endif %}
+    </div>
+{% endblock content %}

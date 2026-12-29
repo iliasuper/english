@@ -1,0 +1,46 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+    <div class='features'>
+        <h1>Dictionary_English</h1>
+        <h2>Здесь собрано все что встретится в треножере</h2>
+        <h2>Слова из тренажера</h2>
+        <table class='words-table'>
+            <thead>
+                <tr>
+                   <th>Англиский</th>
+                    <th>Транскрипция</th>
+                    <th>Перевод</th> 
+                </tr> 
+            </thead>
+            <tbody>
+                {% for word in words %}
+                <tr>
+                    <td>{{ word.eng_world|default:"-"}}</td>
+                    <td>{{ word.trunscrip|default:"-"}}</td>
+                    <td>{{ word.rus_world|default:"-"}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h2>Фразы из тренажера</h2>
+         <table class='words-table'>
+            <thead>
+                <tr>
+                   <th>Англиский</th>
+                    <th>Транскрипция</th>
+                    <th>Перевод</th> 
+                </tr> 
+            </thead>
+            <tbody>
+                {% for text in text %}
+                <tr>
+                    <td>{{ text.eng_word|default:"-"}}</td>
+                    <td>{{ text.trunscrip|default:"-"}}</td>
+                    <td>{{ text.rus_word|default:"-"}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock content %}

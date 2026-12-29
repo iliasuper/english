@@ -1,0 +1,25 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+    <div class='features'>
+        <h1>World_simulator</h1>
+        {% if result %}
+            <div class='trainer-card'>
+                {{result.message}}
+            </div>
+        {% endif %}
+        {% if text %}
+            <div class='trainer-card'>
+                <p class='task-label'>Переведи на англиский</p>
+                <h2 class='target-word'>{{ text.rus_word }}</h2>
+                <form method="post" class='trainer-form'>
+                    {% csrf_token %}
+                    <input type="text" name="answer" placeholder='введите фразу' autocomplete='off' autofocus>
+                    <button type='submit' class='btn-check'>Проверить</button>
+                </form>
+            </div>
+        {% else %}
+            <p>в базе пока нет таких фраз</p>
+        {% endif %}
+    </div>
+{% endblock content %}
